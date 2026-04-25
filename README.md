@@ -1,57 +1,37 @@
-# GOKZ Example SourceMod Template
+# GOKZ Prime Gate
 
-This repository is a small, self-contained template for building SourceMod plugins that run on top of an existing [GOKZ](https://github.com/KZGlobalTeam/gokz) installation.
+This repository packages the `gokz-prime-gate` SourceMod plugin for servers running [GOKZ](https://github.com/KZGlobalTeam/gokz).
 
-It mirrors the upstream GOKZ project in the places that matter for addon development:
+The plugin checks joining players for CS2 Prime. Players without Prime are kicked unless they have the configured admin bypass flag or enough GOKZ global points in any supported mode. It also supports an optional whitelist mode.
 
-- `addons/sourcemod/scripting` layout and multi-file plugin structure
-- SourceMod 1.11 / CS:GO compile target
-- `autoexecconfig`-based server config generation
-- GOKZ option registration and options-menu integration
-- GitHub Actions packaging similar to the upstream CI flow
+## Features
 
-## Included Example
+- kicks non-Prime players by default
+- bypasses the Prime check for admins with the `o` flag
+- allows non-Prime players with enough GOKZ global rank points
+- optional whitelist mode requiring the `p` flag
+- generates `cfg/sourcemod/gokz/gokz-prime-gate.cfg`
 
-The template ships one example addon: `gokz-example`.
+## Configuration
 
-It demonstrates how to:
+`gokz_prime_gate_points_threshold` defaults to `50000` and controls the minimum rank points needed in any mode to bypass the Prime requirement.
 
-- register a player option with GOKZ
-- add that option into the GOKZ general options menu
-- expose chat commands with `sm_example` and `sm_gokzexample`
-- react to `GOKZ_OnTimerEnd_Post`
-- generate `cfg/sourcemod/gokz/gokz-example.cfg`
-
-The example plugin is intentionally small so it can be renamed and expanded into a real addon.
+`gokz_prime_gate_whitelist_enabled` defaults to `0`. When enabled, joining players must have the `p` flag.
 
 ## Requirements
 
-- CS:GO server
+- CS2 server with SourceMod compatibility for this plugin stack
 - SourceMod `1.11`
-- Existing GOKZ installation providing `gokz-core`
-
-This repository includes a minimal `include/gokz/core.inc` shim so the example plugin can compile in isolation. Runtime support still comes from the real GOKZ plugins on the server.
+- SteamWorks extension
+- Existing GOKZ installation providing `gokz-core` and `gokz-global`
 
 ## Layout
 
-- `addons/sourcemod/scripting/gokz-example.sp` — main plugin entrypoint
-- `addons/sourcemod/scripting/gokz-example/` — modular feature files
+- `addons/sourcemod/scripting/gokz-prime-gate.sp` — plugin source
 - `addons/sourcemod/scripting/include/gokz/` — minimal version + GOKZ compile shim
-- `addons/sourcemod/translations/gokz-example.phrases.txt` — example phrases
+- `addons/sourcemod/translations/gokz-prime-gate.phrases.txt` — kick messages
 - `cfg/sourcemod/gokz/` — generated config target directory
 - `.github/workflows/main.yml` — compile + package workflow
-
-## Renaming The Template
-
-To turn this into a real addon:
-
-1. Rename `gokz-example.sp` and the `gokz-example/` folder to your plugin name.
-2. Update:
-   - plugin/library name in `AskPluginLoad2`
-   - command names
-   - translation filename
-   - config filename in `AutoExecConfig_SetFile`
-3. Expand the local `include/gokz/core.inc` shim only when your addon needs more of the upstream GOKZ API surface.
 
 ## Local Compile
 
@@ -62,7 +42,7 @@ One simple local compile flow is:
 3. Run `spcomp` from `addons/sourcemod/scripting`:
 
 ```sh
-./spcomp gokz-example.sp
+./spcomp gokz-prime-gate.sp
 ```
 
 If you prefer, the GitHub Actions workflow in `.github/workflows/main.yml` can be used as the reference build pipeline.
@@ -77,9 +57,3 @@ Pushes to `main` or `master` automatically create a release tag before compiling
 - pull requests compile with the short commit SHA instead of creating tags
 - manually pushed tags compile with the tag name as the plugin version
 - every non-PR release build publishes a GitHub Release with full and upgrade zip assets for `GOKZ_VERSION`
-
-## Notes
-
-- This template is for **GOKZ-related addons**, not standalone SourceMod plugins.
-- `gokz-example` is the only shipped sample plugin.
-- The generated config path is `cfg/sourcemod/gokz/gokz-example.cfg`.

@@ -1,0 +1,17 @@
+"Phrases"
+{
+	"Kick Player Prime Required"
+	{
+		// This server requires CS2 Prime status or more than 50000 points in any mode.
+		"#format"	"{1:d}"
+		"en"		"This server requires CS2 Prime status or more than {1} points in any mode."
+		"chi"		"此服务器需要 CS2 Prime 状态或在任何模式下拥有超过 {1} 积分。"
+		"ru"		"Этот сервер требует статус CS2 Prime или более {1} очков в любом режиме."
+	}
+	"Kick Player Whitelist Required"
+	{
+		"en"		"This server is whitelisted.\nContact admin if you think you are a femboy or a cute girl."
+		"chi"		"此服务器已启用白名单。\n如果您认为自己是男娘或可爱女孩，请联系管理员。"
+		"ru"		"Этот сервер находится в белом списке.\nСвяжитесь с администратором, если вы считаете себя фембоем или милой девочкой."
+	}
+}

@@ -2,13 +2,14 @@
 
 This repository packages the `gokz-prime-gate` SourceMod plugin for servers running [GOKZ](https://github.com/KZGlobalTeam/gokz).
 
-The plugin checks joining players for CS2 Prime. Players without Prime are kicked unless they have the configured admin bypass flag or enough GOKZ global points in any supported mode. It also supports an optional whitelist mode.
+The plugin checks joining players for CS2 Prime. Players without Prime are held in spectator while their GOKZ global points are checked, then allowed if they meet the configured threshold or kicked if they do not. Successful Prime and points passes are cached in a zero-configuration SQLite database. It also supports an optional whitelist mode.
 
 ## Features
 
-- kicks non-Prime players by default
+- holds uncached non-Prime players in spectator while checking GOKZ points
 - bypasses the Prime check for admins with the `o` flag
 - allows non-Prime players with enough GOKZ global rank points
+- caches successful Prime and points passes in `addons/sourcemod/data/sqlite/gokz-prime-gate.sq3`
 - optional whitelist mode requiring the `p` flag
 - generates `cfg/sourcemod/gokz/gokz-prime-gate.cfg`
 
@@ -17,6 +18,8 @@ The plugin checks joining players for CS2 Prime. Players without Prime are kicke
 `gokz_prime_gate_points_threshold` defaults to `50000` and controls the minimum rank points needed in any mode to bypass the Prime requirement.
 
 `gokz_prime_gate_whitelist_enabled` defaults to `0`. When enabled, joining players must have the `p` flag.
+
+The pass cache is automatic and does not require `databases.cfg`. Cached Prime passes skip future SteamWorks checks. Cached points passes skip future live GOKZ point checks only while the stored points still meet the current threshold.
 
 ## Requirements
 

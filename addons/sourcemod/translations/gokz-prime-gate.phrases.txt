@@ -14,4 +14,30 @@
 		"chi"		"此服务器已启用白名单。\n如果您认为自己是男娘或可爱女孩，请联系管理员。"
 		"ru"		"Этот сервер находится в белом списке.\nСвяжитесь с администратором, если вы считаете себя фембоем или милой девочкой."
 	}
+	"Prime Gate Points Check Pending"
+	{
+		"#format"	"{1:d}"
+		"en"		"Prime Gate is checking your GOKZ points. You must stay in spectator until the check passes. Required points: {1}."
+		"chi"		"Prime Gate 正在检查您的 GOKZ 积分。在检查通过前，您必须留在观察者。所需积分：{1}。"
+		"ru"		"Prime Gate проверяет ваши очки GOKZ. До успешной проверки вы должны оставаться в наблюдателях. Требуется очков: {1}."
+	}
+	"Prime Gate Pending Team Blocked"
+	{
+		"en"		"Prime Gate is still checking your GOKZ points. You cannot join a playing team yet."
+		"chi"		"Prime Gate 仍在检查您的 GOKZ 积分。您暂时不能加入游玩队伍。"
+		"ru"		"Prime Gate все еще проверяет ваши очки GOKZ. Вы пока не можете присоединиться к игровой команде."
+	}
+	"Prime Gate Points Check Passed"
+	{
+		"#format"	"{1:d}"
+		"en"		"Prime Gate points check passed with {1} points."
+		"chi"		"Prime Gate 积分检查已通过，您的积分为 {1}。"
+		"ru"		"Проверка очков Prime Gate пройдена: {1} очков."
+	}
+	"Prime Gate Points Check Slow"
+	{
+		"en"		"Prime Gate is still waiting for your GOKZ points. Retrying now. If you meet the requirement and this takes too long, contact an admin."
+		"chi"		"Prime Gate 仍在等待您的 GOKZ 积分。正在重试。如果您满足要求但检查耗时过长，请联系管理员。"
+		"ru"		"Prime Gate все еще ждет ваши очки GOKZ. Повторяем проверку. Если вы соответствуете требованиям, но проверка длится слишком долго, свяжитесь с администратором."
+	}
 }

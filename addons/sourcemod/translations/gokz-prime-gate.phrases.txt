@@ -1,12 +1,18 @@
 "Phrases"
 {
-	"Kick Player Prime Required"
+	"Kick Player Required"
 	{
-		// This server requires CS2 Prime status or more than 50000 points in any mode.
-		"#format"	"{1:d}"
-		"en"		"This server requires CS2 Prime status or more than {1} points in any mode."
-		"chi"		"此服务器需要 CS2 Prime 状态或在任何模式下拥有超过 {1} 积分。"
-		"ru"		"Этот сервер требует статус CS2 Prime или более {1} очков в любом режиме."
+		"#format"	"{1:d},{2:d}"
+		"en"		"This server requires more than {1} GOKZ points in any mode, or {2} hours total CS2 + CS:GO playtime.\nIf you rely on playtime, set Steam Game Details to Public and reconnect."
+		"chi"		"此服务器需要在任意模式下拥有超过 {1} GOKZ 积分，或 CS2 + CS:GO 总游玩时长达到 {2} 小时。\n如果您依赖游玩时长，请将 Steam 游戏详情设为公开后重新连接。"
+		"ru"		"Этот сервер требует более {1} очков GOKZ в любом режиме или {2} часов общего времени CS2 + CS:GO.\nЕсли вы проходите по времени игры, сделайте Steam Game Details публичными и переподключитесь."
+	}
+	"Kick Player Required With Playtime"
+	{
+		"#format"	"{1:d},{2:d},{3:d}"
+		"en"		"This server requires more than {1} GOKZ points in any mode, or {2} hours total CS2 + CS:GO playtime.\nYour public CS2 + CS:GO playtime is currently {3} hours."
+		"chi"		"此服务器需要在任意模式下拥有超过 {1} GOKZ 积分，或 CS2 + CS:GO 总游玩时长达到 {2} 小时。\n您当前公开的 CS2 + CS:GO 游玩时长为 {3} 小时。"
+		"ru"		"Этот сервер требует более {1} очков GOKZ в любом режиме или {2} часов общего времени CS2 + CS:GO.\nВаше публичное время CS2 + CS:GO сейчас: {3} часов."
 	}
 	"Kick Player Whitelist Required"
 	{
@@ -17,27 +23,41 @@
 	"Prime Gate Points Check Pending"
 	{
 		"#format"	"{1:d}"
-		"en"		"Prime Gate is checking your GOKZ points. You must stay in spectator until the check passes. Required points: {1}."
-		"chi"		"Prime Gate 正在检查您的 GOKZ 积分。在检查通过前，您必须留在观察者。所需积分：{1}。"
-		"ru"		"Prime Gate проверяет ваши очки GOKZ. До успешной проверки вы должны оставаться в наблюдателях. Требуется очков: {1}."
+		"en"		"Gate is checking your GOKZ points. You must stay in spectator until the check passes. Required points in any mode: {1}."
+		"chi"		"Gate 正在检查您的 GOKZ 积分。在检查通过前，您必须留在观察者。任意模式所需积分：{1}。"
+		"ru"		"Gate проверяет ваши очки GOKZ. До успешной проверки вы должны оставаться в наблюдателях. Требуется очков в любом режиме: {1}."
 	}
 	"Prime Gate Pending Team Blocked"
 	{
-		"en"		"Prime Gate is still checking your GOKZ points. You cannot join a playing team yet."
-		"chi"		"Prime Gate 仍在检查您的 GOKZ 积分。您暂时不能加入游玩队伍。"
-		"ru"		"Prime Gate все еще проверяет ваши очки GOKZ. Вы пока не можете присоединиться к игровой команде."
+		"en"		"Gate is still checking your eligibility. You cannot join a playing team yet."
+		"chi"		"Gate 仍在检查您的资格。您暂时不能加入游玩队伍。"
+		"ru"		"Gate все еще проверяет ваше право входа. Вы пока не можете присоединиться к игровой команде."
 	}
 	"Prime Gate Points Check Passed"
 	{
 		"#format"	"{1:d}"
-		"en"		"Prime Gate points check passed with {1} points."
-		"chi"		"Prime Gate 积分检查已通过，您的积分为 {1}。"
-		"ru"		"Проверка очков Prime Gate пройдена: {1} очков."
+		"en"		"Gate points check passed with {1} points."
+		"chi"		"Gate 积分检查已通过，您的积分为 {1}。"
+		"ru"		"Проверка очков Gate пройдена: {1} очков."
+	}
+	"Prime Gate Playtime Check Pending"
+	{
+		"#format"	"{1:d}"
+		"en"		"Gate is checking your CS2 + CS:GO playtime. You must stay in spectator until the check passes. Required playtime: {1} hours."
+		"chi"		"Gate 正在检查您的 CS2 + CS:GO 游玩时长。在检查通过前，您必须留在观察者。所需游玩时长：{1} 小时。"
+		"ru"		"Gate проверяет ваше общее время CS2 + CS:GO. До успешной проверки вы должны оставаться в наблюдателях. Требуется часов: {1}."
+	}
+	"Prime Gate Playtime Check Passed"
+	{
+		"#format"	"{1:d}"
+		"en"		"Gate playtime check passed with {1} hours."
+		"chi"		"Gate 游玩时长检查已通过，您的游玩时长为 {1} 小时。"
+		"ru"		"Проверка времени игры Gate пройдена: {1} часов."
 	}
 	"Prime Gate Points Check Slow"
 	{
-		"en"		"Prime Gate is still waiting for your GOKZ points. Retrying now. If you meet the requirement and this takes too long, contact an admin."
-		"chi"		"Prime Gate 仍在等待您的 GOKZ 积分。正在重试。如果您满足要求但检查耗时过长，请联系管理员。"
-		"ru"		"Prime Gate все еще ждет ваши очки GOKZ. Повторяем проверку. Если вы соответствуете требованиям, но проверка длится слишком долго, свяжитесь с администратором."
+		"en"		"Gate is still waiting for your GOKZ points. Retrying now. If you meet the requirement and this takes too long, contact an admin."
+		"chi"		"Gate 仍在等待您的 GOKZ 积分。正在重试。如果您满足要求但检查耗时过长，请联系管理员。"
+		"ru"		"Gate все еще ждет ваши очки GOKZ. Повторяем проверку. Если вы соответствуете требованиям, но проверка длится слишком долго, свяжитесь с администратором."
 	}
 }
